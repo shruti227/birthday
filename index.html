@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Happy Tithi Birthday Dada</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Sacramento&display=swap');
+
+  body {
+    margin: 0;
+    background: #f9f6f7; /* very light pastel pink/cream */
+    font-family: 'Montserrat', sans-serif;
+    color: #5a5a5a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  .container {
+    background: #fff;
+    max-width: 600px;
+    width: 100%;
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(180, 160, 180, 0.3);
+    padding: 35px 45px;
+    text-align: center;
+    position: relative;
+  }
+
+  /* Envelope button */
+  .envelope-box {
+    font-size: 6rem;
+    cursor: pointer;
+    color: #c49bbb; /* pastel lavender */
+    user-select: none;
+    border: 3px solid #e7d4e7;
+    border-radius: 25px;
+    padding: 35px 0;
+    width: 130px;
+    margin: 0 auto;
+    background: #f8f1f8;
+    box-shadow:
+      0 4px 15px rgba(196, 155, 187, 0.5),
+      inset 0 0 12px #fff9ff;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+  .envelope-box:hover {
+    background: #edd6ed;
+    transform: scale(1.07);
+  }
+
+  /* Message container */
+  .content-container {
+    margin-top: 30px;
+    border-radius: 30px;
+    background:
+      linear-gradient(135deg, #d6c1d6 0%, #f6e9f6 100%);
+    color: #4b3f4b;
+    padding: 40px 45px;
+    box-shadow: inset 0 0 100px rgba(255,255,255,0.6);
+    display: none;
+    position: relative;
+    overflow: hidden;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  /* Confetti animation container */
+  .confetti {
+    position: absolute;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    top: 0; left: 0;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  /* Confetti pieces */
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ffe6f2;
+    opacity: 0.85;
+    border-radius: 3px;
+    animation-name: confettiFall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes confettiFall {
+    0% {
+      transform: translateY(-10px) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(110vh) rotate(360deg);
+      opacity: 0;
+    }
+  }
+
+  /* Heart style & animation */
+  .heart {
+    font-family: 'Sacramento', cursive;
+    font-size: 5rem;
+    opacity: 0;
+    color: #d86ca2; /* pastel pink */
+    animation-fill-mode: forwards;
+    animation-name: heartPulseFadeIn;
+    animation-duration: 1.5s;
+  }
+  @keyframes heartPulseFadeIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.3);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Message fade in */
+  .message {
+    opacity: 0;
+    animation-fill-mode: forwards;
+    animation-name: fadeIn;
+    animation-duration: 1.5s;
+    animation-delay: 1.7s;
+  }
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+
+  /* Separate containers for English and Nepali messages */
+  #englishMessage, #nepaliMessage {
+    margin-top: 15px;
+  }
+
+  #englishMessage p, #nepaliMessage p {
+    margin-bottom: 1rem;
+  }
+
+  .signature {
+    margin-top: 30px;
+    font-weight: 700;
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #ad759f;
+    text-align: right;
+    font-family: 'Sacramento', cursive;
+  }
+
+  /* Close button */
+  .close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    border: none;
+    font-size: 1.5rem;
+    color: #c49bbb;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    box-shadow: 0 2px 6px rgba(196,155,187,0.5);
+    transition: background 0.2s ease;
+    z-index: 2;
+  }
+  .close-btn:hover {
+    background: #e4c7e4;
+  }
+
+  /* Navigation buttons */
+  .nav-buttons {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    user-select: none;
+  }
+  .nav-buttons button {
+    padding: 10px 30px;
+    border: 2px solid #c49bbb;
+    border-radius: 30px;
+    background: #f8f1f8;
+    color: #7b587f;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+  .nav-buttons button:hover, .nav-buttons button.active {
+    background: #c49bbb;
+    color: white;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div id="envelopeBox" class="envelope-box" title="Click to open your birthday message">📩</div>
+
+  <div class="content-container" id="contentContainer">
+
+    <button class="close-btn" id="closeBtn" title="Close message">&times;</button>
+
+    <div class="confetti" id="confetti"></div>
+
+    <div id="heart" class="heart">❤️</div>
+
+    <div class="nav-buttons" id="navButtons" style="display:none;">
+      <button id="btnEnglish" class="active">English</button>
+      <button id="btnNepali">नेपाली</button>
+    </div>
+
+    <div id="englishMessage" class="message">
+      <p>Even though you’re miles away, today feels close to my heart. On this special day, I’m sending you all my prayers, love, and warm wishes from me.</p>
+      <p>Being apart has made me realize how much your presence, your voice, and your guidance mean to me. You’ve always been my strength, the one who keeps me grounded, inspired, and protected. Canada may have taken you far physically, but emotionally you’re always with me in my thoughts, in festivals, and in everyday moments.</p>
+      <p>May this Tithi mark the beginning of more peace, health, and success in your life. May distance never weaken the bond I share with you, and may the divine continue to bless you wherever you are.</p>
+      <p>I miss you dearly and I’m so proud of everything you’re doing.<br />
+      <strong>Have a peaceful, blessed, and meaningful birthday.</strong><br />
+      <strong>Happy Tithi Birthday once again, Dada!</strong></p>
+      <p class="signature">With all my love,<br />Your sister 💛🌼</p>
+    </div>
+
+    <div id="nepaliMessage" class="message" style="display:none;">
+      <h2 style="font-family: 'Montserrat', sans-serif; color:#ad759f; margin-bottom: 15px;">
+        अब नेपालीमा पढ्नु होला!<br /> (यदि तपाईले नेपाली बिर्सनु भएको छैन भने, क्यानडामा गएर!)
+      </h2>
+      <p>दाजु, क्यानडाको चिसो मौसममा हुनुहुन्छ, तर तपाईंको मायाको तातोपना म सधैं महसुस गर्छु।</p>
+      <p>फोनमा कहिलेकाहीं रिस्पन्ड नगरे पनि, म तपाईंलाई मस्त याद गरिरहेकी छु, त्यो थाहा पाउनु होला है!</p>
+      <p>म कहिले काहीँ तपाईँको लागि उपलब्ध हुन सक्दिनँ, तर जब पनि म विगतलाई फर्केर हेर्छु, तपाईँ सधैं मेरो समर्थनमा हुनुहुन्थ्यो। त्यसका लागि म धेरै धेरै धन्यवाद दिन्छु।</p>
+      <p>दादा,  धेरै पानी पिउनुहोस् ,जूस होइन, पानी! 😜 समयमै सुत्नुस् ,राति २ बजे 'MasterChef Canada' मोडमा नजाने है! 🤭 माइग्रेन भएमा  कम्तिमा ५ मिनेटको ब्रेक त लिनुहोस्, तपाईं सुपरहिरो हो तर रेस्ट नगरी काम गर्ने होइन! तपाईं स्वस्थ रहनुभयो भने मात्रै म तपाईंलाई झर्काउन पनि पाउँछु नि! 😆</p>
+      <p>यो तिथि जन्मदिनले तपाईंको जीवनमा मिठास भरेको होस्, काम कम र मज्जा धेरै होस्!</p>
+      <p class="signature">तपाईंको प्यारो, कहिले झर्काउने, कहिले हाँसाउँने, तर जहिले पनि माया गर्ने बहिनी श्रुति 🌸😂</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  const envelopeBox = document.getElementById('envelopeBox');
+  const contentContainer = document.getElementById('contentContainer');
+  const heart = document.getElementById('heart');
+  const englishMessage = document.getElementById('englishMessage');
+  const nepaliMessage = document.getElementById('nepaliMessage');
+  const closeBtn = document.getElementById('closeBtn');
+  const confettiContainer = document.getElementById('confetti');
+  const navButtons = document.getElementById('navButtons');
+  const btnEnglish = document.getElementById('btnEnglish');
+  const btnNepali = document.getElementById('btnNepali');
+
+  function createConfetti(num = 30) {
+    for(let i=0; i<num; i++){
+      const confetti = document.createElement('div');
+      confetti.classList.add('confetti-piece');
+      confetti.style.left = Math.random() * 100 + 'vw';
+      confetti.style.width = confetti.style.height = (5 + Math.random()*8) + 'px';
+      confetti.style.backgroundColor = `hsl(${Math.random()*60 + 280}, 40%, 85%)`;
+      confetti.style.animationDuration = (3 + Math.random()*3) + 's';
+      confetti.style.animationDelay = (Math.random()*5) + 's';
+      confettiContainer.appendChild(confetti);
+    }
+  }
+
+  function openMessage() {
+    envelopeBox.style.display = 'none';
+    contentContainer.style.display = 'block';
+    navButtons.style.display = 'flex';
+
+    // Reset animations
+    heart.style.animation = 'none';
+    englishMessage.style.animation = 'none';
+    nepaliMessage.style.animation = 'none';
+
+    // Force reflow
+    void heart.offsetWidth;
+    void englishMessage.offsetWidth;
+    void nepaliMessage.offsetWidth;
+
+    heart.style.animation = 'heartPulseFadeIn 1.5s forwards';
+    englishMessage.style.animation = 'fadeIn 1.5s forwards 1.7s';
+
+    // Show English message by default
+    englishMessage.style.display = 'block';
+    nepaliMessage.style.display = 'none';
+    btnEnglish.classList.add('active');
+    btnNepali.classList.remove('active');
+  }
+
+  function closeMessage() {
+    contentContainer.style.display = 'none';
+    envelopeBox.style.display = 'block';
+    navButtons.style.display = 'none';
+
+    heart.style.opacity = 0;
+    englishMessage.style.opacity = 0;
+    nepaliMessage.style.opacity = 0;
+
+    // Remove old confetti pieces
+    while (confettiContainer.firstChild) {
+      confettiContainer.removeChild(confettiContainer.firstChild);
+    }
+    // Create fresh confetti for next open
+    createConfetti();
+  }
+
+  btnEnglish.addEventListener('click', () => {
+    englishMessage.style.display = 'block';
+    nepaliMessage.style.display = 'none';
+    btnEnglish.classList.add('active');
+    btnNepali.classList.remove('active');
+
+    // Reset animations
+    englishMessage.style.animation = 'none';
+    void englishMessage.offsetWidth; // Trigger reflow
+    englishMessage.style.animation = 'fadeIn 1.5s forwards 1.7s';
+
+    nepaliMessage.style.animation = 'none';
+  });
+
+  btnNepali.addEventListener('click', () => {
+    englishMessage.style.display = 'none';
+    nepaliMessage.style.display = 'block';
+    btnEnglish.classList.remove('active');
+    btnNepali.classList.add('active');
+
+    // Reset animations
+    nepaliMessage.style.animation = 'none';
+    void nepaliMessage.offsetWidth; // Trigger reflow
+    nepaliMessage.style.animation = 'fadeIn 1.5s forwards 1.7s';
+
+    englishMessage.style.animation = 'none';
+  });
+
+  envelopeBox.addEventListener('click', openMessage);
+  closeBtn.addEventListener('click', closeMessage);
+
+  createConfetti();
+</script>
+
+</body>
+</html>
